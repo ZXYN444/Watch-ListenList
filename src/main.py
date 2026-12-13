@@ -12,44 +12,44 @@ def main():
 
     while True:
         toon_menu()
-        keuze = input("\nMaak een Keuze (1-7): ").strip()
+        keuze = input("\nMake a choice (1-7): ").strip()
 
         if keuze == "1":
             titel, categorie, rating = vraag_nieuw_item()
             lijst.toevoegen(titel, categorie, rating)
-            print(f"\nItem '{titel}' is toegevoegd aan de lijst.")
+            print(f"\nItem '{titel}' is added to the list.")
 
         elif keuze == "2":
-            toon_items(lijst.items, "Alle Items")
+            toon_items(lijst.items, "All Items")
 
         elif keuze == "3":
             zoekterm = vraag_zoekterm()
             results = lijst.opzoeken(zoekterm)
-            toon_items(results, f"Zoekresultaten voor '{zoekterm}'")
+            toon_items(results, f"Search results for '{zoekterm}'")
 
         elif keuze == "4":
             titel = vraag_verwijder_item()
             if lijst.verwijderen(titel):
-                print(f"\n'{titel}' is verwijderd uit de lijst.")
+                print(f"\n'{titel}' is Deleted out of the List.")
             else:
-                print(f"\ner is geen item met de titel '{titel}' gevonden.")
+                print(f"\nThere is no item with name '{titel}' found.")
         elif keuze == "5":
             aflopend = toon_items_gesorteerd_op_rating(lijst.items)
             gesorteerde_items = lijst.sorteren_op_rating(aflopend=aflopend)
-            richting_tekst = "Hoog naar Laag" if aflopend else "Laag naar Hoog"
-            toon_items(gesorteerde_items, f"Gesorteerd op Rating van ({richting_tekst})")
+            richting_tekst = "High to Low" if aflopend else "Low to High"
+            toon_items(gesorteerde_items, f"Sortedon rating ({richting_tekst})")
 
         elif keuze == "6":
             gemiddelde = lijst.gemiddle_rating()
-            print(f"\nGemiddelde Rating van alle items is: {gemiddelde}/10")
+            print(f"\nAverage Rating of all items is: {gemiddelde}/10")
 
         elif keuze == "7":
             lijst.opslaan_naar_json()
-            print("\nTot ziens!")
+            print("\nGoodbye see you soon!")
             break
 
         else:
-            print("\nOngeldige keuze, probeer een getal van 1 t/m 7")
+            print("\nUnvalid choice, try a number from 1 up to 7")
 
 if __name__ == "__main__":
     main()
