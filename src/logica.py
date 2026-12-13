@@ -4,21 +4,46 @@ class KijkLuisterLijst:
 
     def toevoegen(self, titel: str, categorie: str, rating: float):
         """Voegt een item toe aan de lijst."""
-        if not titel.strip() or not categorie.strip():  #
+        if not titel.strip() or not categorie.strip():  #dit checkt of er een titel en categorie is ingevuld en dat het nein iets terug geeft :3
             return None
-        if rating < 1 or rating > 10:
+        if rating < 1 or rating > 10: # rating mag niet lager zijn dan 1 of hoger dan 10 
             return None
-        item = {
+        item = { #dit is wat een item bevat, namelijk een titel, categorie en rating :/
             "titel": titel,
             "categorie": categorie,
             "rating": rating
         }
-        self.items.append(item)
-        return item
+        self.items.append(item) #neemt het item en voegt het toe aan de lijst van items ez pz
+        return item #dit returned het toeegevoegde item...
 
     def opzoeken(self, zoeken):
         """Zoekt items in de lijst op basis van een zoekterm."""
-        term = zoeken.strip().lower()
-        if not term:
+        term = zoeken.strip().lower() #haalt de zoekterm op en maakt het lowercase zodat het makkelijker is om te vergelijken
+        if not term: # en als er niets is ingevuld dan returned het een lege lijst en dan stopt het programma met zoeken
             return []
-        return [item for item in self.items if term in item["titel"].lower() or term in item["categorie"].lower()]
+        return [item for item in self.items if term in item["titel"].lower() or term in item["categorie"].lower()] #dit returned een lijst van items die de zoekterm bevatten in de titel of categorie, en maakt het lowercase van zodat het overeen komt met de zoekterm
+
+    def gemiddle_rating(self):
+        """Bereken de gemiddelde rating van alle items in de lijst."""
+        if not self.items:  # Check of de lijst leeg is
+            return 0.0
+        totaal_rating = sum(item["rating"] for item in self.items)  # Bereken de som van alle ratings
+        gemiddelde = totaal_rating / len(self.items)  # Bereken het gemiddelde
+        return gemiddelde  # Return het gemiddelde
+
+    def sorteren_op_rating(self):
+        """Sorteer de items op basis van hun rating in aflopende volgorde."""
+        return sorted(self.items, key=lambda item: item["rating"], reverse=True)  # Sorteren van de items op basis van rating in aflopende volgorde
+    # key=lambda is een anonieme functie die wordt gebruike om de lijst te sorteren op basis van de rating van elk item. reverse=True zorgt ervoor dat de lijst in aflopende volgorde wordt gesorteerd.
+
+    def verwijderen(self, titel: str):
+        """Verwijdert een item uit de lijst op basis van de titel."""
+        zoeken = titel.strip().lower()  # Haal de titel op en maak het lowercase
+        if not zoeken:  # Check of de titel leeg is
+            return False
+        for index, item in enumerate(self.items):  # Loop door de lijst van items
+            if item["titel"].lower() == zoeken:  # Check of de titel overeenkomt met de zoekterm
+                self.items.pop(index)  # Verwijder het item uit de lijst
+                return True  # Return True als het item is verwijderd
+        return False  # Return False als het item niet is gevonden
+    
