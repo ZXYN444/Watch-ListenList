@@ -35,7 +35,7 @@ def vraag_verwijder_item():
     return titel_input("Welke Item wilt u verwijderen?: ")
 
 def toon_items_gesorteerd_op_rating(items):
-    while True:
+    while True: # blijft vragen totdat de gebruiker een geldige keuze maakt
         keuze = input("Wilt u de lijst in van hoge rating of lage rating volgorde zien? (h/l): ").strip().lower()
         if keuze in ("h", "hoge", ""):
             return True
