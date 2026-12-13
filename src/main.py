@@ -8,6 +8,7 @@ from ui import (toon_items,
 
 def main():
     lijst = KijkLuisterLijst()
+    lijst.laden_van_json()
 
     while True:
         toon_menu()
@@ -43,6 +44,7 @@ def main():
             print(f"\nGemiddelde Rating van alle items is: {gemiddelde}/10")
 
         elif keuze == "7":
+            lijst.opslaan_naar_json()
             print("\nTot ziens!")
             break
 
