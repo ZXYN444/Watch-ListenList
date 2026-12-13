@@ -54,4 +54,4 @@ def toon_items(lijst, titel_boven_lijst=None):
     print("\nTitel                     | Categorie  | Rating")
     print("-" * 50)
     for item in lijst:
-        print(f"{item['titel']:<25} | {item['categorie']:<10} | {item['rating']}/10")
+        print(f"{item['titel']:<25} | {item['categorie']:<10} | {item['rating']}/10") # <25 zorgt ervoor dat de titel 25 karakters breed is, zodat het netjes uitgelijnd is. <10 doet hetzelfde voor de categorie.
