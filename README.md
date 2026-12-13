@@ -21,7 +21,7 @@ A clear Python console application that lets you track, rate, and search movies,
 
 ## Use
 
-In terminal do..ss
+In terminal do..
 
 ```bash
 python src/main.py
