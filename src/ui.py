@@ -1,5 +1,5 @@
 def toon_menu():
-    print("\n=== KIJKEN OF LUISTERLIJST (BETA) ===")
+    print("\n=== Watch Or Listen (BETA) ===")
     print("\n Menu:")
     print("  1. Add an Item (Movie, Serie, Game or Number)")
     print("  2. Watch all Items")
