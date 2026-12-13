@@ -33,7 +33,7 @@ class KijkLuisterLijst:
 
     def sorteren_op_rating(self):
         """Sorteer de items op basis van hun rating in aflopende volgorde."""
-        return sorted(self.items, key=lambda item: item["rating"], reverse=True)  # Sorteren van de items op basis van rating in aflopende volgorde
+        return sorted(self.items, key=lambda item: item["rating"], reverse=aflopend)  # Sorteren van de items op basis van rating in aflopende volgorde
     # key=lambda is een anonieme functie die wordt gebruike om de lijst te sorteren op basis van de rating van elk item. reverse=True zorgt ervoor dat de lijst in aflopende volgorde wordt gesorteerd.
 
     def verwijderen(self, titel: str):
