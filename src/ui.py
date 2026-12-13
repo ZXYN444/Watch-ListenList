@@ -1,24 +1,24 @@
 def toon_menu():
     print("\n=== KIJKEN OF LUISTERLIJST (BETA) ===")
     print("\n Menu:")
-    print("  1. Item toevoegen (Film, Serie, Game of Nummer)")
-    print("  2. Alle items bekijken")
-    print("  3. Zoeken op titel of categorie")
-    print("  4. Item verwijderen")
-    print("  5. Lijst bekijken gesorteerd op rating")
-    print("  6. Gemiddelde rating bekijken")
-    print("  7. Afsluiten")
+    print("  1. Add an Item (Movie, Serie, Game or Number)")
+    print("  2. Watch all Items")
+    print("  3. Search title on category")
+    print("  4. Delete an item")
+    print("  5. List optimized based on rating")
+    print("  6. Average Rating")
+    print("  7. Log out")
 
 def titel_input(prompt):
     while True:
         text = input(prompt).strip()
         if text:
             return text
-        print("Dit veld is verplicht, voer alstublieft iets in.")
+        print("This field is not valid please put in a valid prompt.")
 
 def vraag_nieuw_item():
     titel = titel_input("Titel: ")
-    categorie = titel_input("Categorie (Bijv: Film, Serie, Game, Muziek nummer): ")
+    categorie = titel_input("Category (Like: Movie, Serie, Game, Music nummer): ")
     while True:
         try:
             rating = float(input("Rating (1-10): "))
