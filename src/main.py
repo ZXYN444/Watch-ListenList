@@ -16,6 +16,7 @@ def main():
 
         if keuze == "1":
             titel, categorie, rating = vraag_nieuw_item()
+            lijst.opslaan_naar_json()
             lijst.toevoegen(titel, categorie, rating)
             print(f"\nItem '{titel}' is added to the list.")
 
@@ -29,6 +30,7 @@ def main():
 
         elif keuze == "4":
             titel = vraag_verwijder_item()
+            lijst.opslaan_naar_json()
             if lijst.verwijderen(titel):
                 print(f"\n'{titel}' is Deleted out of the List.")
             else:
