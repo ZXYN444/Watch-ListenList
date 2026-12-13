@@ -5,14 +5,14 @@ class KijkLuisterLijst:
     def __init__(self):
         self.items = []
 
-    def opslaan_naar_json(self, pad="Python_Advanced_Project/data/lijst.json"):
+    def opslaan_naar_json(self, pad="data/lijst.json"):
         """Sla de lijst van items op in een JSON-bestand."""
         bestand = Path(pad)
         bestand.parent.mkdir(parents=True, exist_ok=True)  # Zorg ervoor dat de map bestaat
         with open(bestand, "w", encoding="utf-8") as file:  # utf-8 zorgt voor normale tekens zoals é, è, etc. in de JSON
             json.dump(self.items, file, ensure_ascii=False, indent=2)  # Sla de items op in JSON-formaat met indents voor leesbaarheid
 
-    def laden_van_json(self, pad="/data/lijst.json"):
+    def laden_van_json(self, pad="data/lijst.json"):
         """Laad de lijst van items vanuit een JSON-bestand."""
         bestand = Path(pad)
         if not bestand.exists():  # Check of het bestand bestaat
