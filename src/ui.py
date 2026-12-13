@@ -24,34 +24,34 @@ def vraag_nieuw_item():
             rating = float(input("Rating (1-10): "))
             if 1 <= rating <= 10:
                 return titel, categorie, rating
-            print("Rating moet tussen 1 en 10 liggen.")
+            print("Rating has to be between 1 and 10.")
         except ValueError:
-            print("Voer een geldig getal in. bijv: 7.5")
+            print("Input a valid rating like.. 7.5")
 
 def vraag_zoekterm():
-    return titel_input("Zoek op een titel of categorie: ")
+    return titel_input("Search up a categorie: ")
 
 def vraag_verwijder_item():
-    return titel_input("Welke Item wilt u verwijderen?: ")
+    return titel_input("What item do u want to delete?: ")
 
 def toon_items_gesorteerd_op_rating(items):
     while True: # blijft vragen totdat de gebruiker een geldige keuze maakt
-        keuze = input("Wilt u de lijst in van hoge rating of lage rating volgorde zien? (h/l): ").strip().lower()
-        if keuze in ("h", "hoge", ""):
+        keuze = input("Do ur want to see the rating from high to low or low to high? (h/l): ").strip().lower()
+        if keuze in ("h", "high", ""):
             return True
-        if keuze in ("l", "lage"):
+        if keuze in ("l", "low"):
             return False
-        print("type 'h' voor hoge rating of 'l' voor lage rating in.")
+        print("type 'h' for high to low rating or type 'l' for low to high rating.")
 
 def toon_items(lijst, titel_boven_lijst=None):
     if titel_boven_lijst:
         print(f"\n--- {titel_boven_lijst} ---")
 
     if not lijst:
-        print("\nGeen items gevonden.")
+        print("\nNo items found.")
         return
 
-    print("\nTitel                     | Categorie  | Rating")
+    print("\nTitel                     | Category  | Rating")
     print("-" * 50)
     for item in lijst:
-        print(f"{item['titel']:<25} | {item['categorie']:<10} | {item['rating']}/10") # <25 zorgt ervoor dat de titel 25 karakters breed is, zodat het netjes uitgelijnd is. <10 doet hetzelfde voor de categorie.
+        print(f"{item['title']:<25} | {item['category']:<10} | {item['rating']}/10") # <25 zorgt ervoor dat de titel 25 karakters breed is, zodat het netjes uitgelijnd is. <10 doet hetzelfde voor de categorie.
