@@ -38,12 +38,13 @@ class KijkLuisterLijst:
         self.items.append(nieuw_item) #neemt het item en voegt het toe aan de lijst van items ez pz
         return True #dit returned het toeegevoegde item...
 
-    def opzoeken(self, zoeken):
+    def opzoeken(self, zoeken, veld="titel"):
         """Zoekt items in de lijst op basis van een zoekterm."""
         term = zoeken.strip().lower() #haalt de zoekterm op en maakt het lowercase zodat het makkelijker is om te vergelijken
         if not term: # en als er niets is ingevuld dan returned het een lege lijst en dan stopt het programma met zoeken
             return []
-        return [item for item in self.items if term in item["titel"].lower() or term in item["categorie"].lower()] #dit returned een lijst van items die de zoekterm bevatten in de titel of categorie, en maakt het lowercase van zodat het overeen komt met de zoekterm
+        return [item for item in self.items
+                if term in item[veld].lower()] #dit returned een lijst van items die de zoekterm bevatten in de titel of categorie, en maakt het lowercase van zodat het overeen komt met de zoekterm
 
     def gemiddle_rating(self):
         """Bereken de gemiddelde rating van alle items in de lijst."""

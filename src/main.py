@@ -4,6 +4,7 @@ from ui import (toon_items,
                 vraag_verwijder_item,
                 vraag_zoekterm,
                 vraag_nieuw_item,
+                vraag_zoektype,
                 toon_menu)
 
 def main():
@@ -26,8 +27,9 @@ def main():
             toon_items(lijst.items, "All Items")
 
         elif keuze == "3":
-            zoekterm = vraag_zoekterm()
-            results = lijst.opzoeken(zoekterm)
+            zoektype = vraag_zoektype()
+            zoekterm = vraag_zoekterm(zoektype)
+            results = lijst.opzoeken(zoekterm, zoektype)
             toon_items(results, f"Search results for '{zoekterm}'")
 
         elif keuze == "4":

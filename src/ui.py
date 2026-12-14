@@ -3,7 +3,7 @@ def toon_menu():
     print("\n Menu:")
     print("  1. Add an Item (Movie, Serie, Game or Number)")
     print("  2. Watch all Items")
-    print("  3. Search title on category")
+    print("  3. Search title or category")
     print("  4. Delete an item")
     print("  5. List optimized based on rating")
     print("  6. Average Rating")
@@ -28,8 +28,19 @@ def vraag_nieuw_item():
         except ValueError:
             print("Input a valid rating like.. 7.5")
 
-def vraag_zoekterm():
-    return titel_input("Search up a categorie: ")
+def vraag_zoektype():
+    while True:
+        keuze = int(input("\nSearch by (1) Title? or (2) Category? ").strip())
+        if keuze == 1:
+            return "titel"
+        elif keuze == 2:
+            return "categorie"
+        print("\nInvalid choice, enter 1 or 2")
+        
+
+def vraag_zoekterm(zoektype="titel"):
+    label = "title" if zoektype == "titel" else "category"
+    return input(f"\nEnter {label} to search: ").strip()
 
 def vraag_verwijder_item():
     return titel_input("What item do u want to delete?: ")
