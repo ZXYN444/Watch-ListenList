@@ -55,7 +55,7 @@ def main():
         else:
             print("\nUnvalid choice, try a number from 1 up to 7")
 
-        input("Press Enter to continue...")
+        input("\nPress Enter to continue...")
 
 if __name__ == "__main__":
     main()
