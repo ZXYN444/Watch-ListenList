@@ -16,6 +16,17 @@ class TestKijkLuisterLijst(unittest.TestCase):
         self.lijst.toevoegen("Path of Exile 2", "Game", 8.8)
         self.lijst.toevoegen("butterflies.", "Music", 10.0)
 
+    def test_dubbele_titel_wordt_geweigerd(self):
+        lijst = KijkLuisterLijst()
+
+        eerste_keer = lijst.toevoegen("Inception", "Film", 9)
+        tweede_keer = lijst.toevoegen("inception", "Serie", 8)
+
+        self.assertTrue(eerste_keer)
+        self.assertFalse(tweede_keer)
+        self.assertEqual(len(lijst.items), 1)
+        self.assertEqual(lijst.items[0]["categorie"], "Film")
+
     def test_toevoegen(self):
         self.assertEqual(len(self.lijst.items), 3)
         self.assertEqual(self.lijst.items[0]["titel"], "Dune")

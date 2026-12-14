@@ -53,7 +53,7 @@ class KijkLuisterLijst:
         gemiddelde = totaal_rating / len(self.items)  # Bereken het gemiddelde
         return gemiddelde  # Return het gemiddelde
 
-    def sorteren_op_rating(self):
+    def sorteren_op_rating(self, aflopend):
         """Sorteer de items op basis van hun rating in aflopende volgorde."""
         return sorted(self.items, key=lambda item: item["rating"], reverse=aflopend)  # Sorteren van de items op basis van rating in aflopende volgorde
     # key=lambda is een anonieme functie die wordt gebruike om de lijst te sorteren op basis van de rating van elk item. reverse=True zorgt ervoor dat de lijst in aflopende volgorde wordt gesorteerd.
