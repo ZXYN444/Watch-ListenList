@@ -16,9 +16,11 @@ def main():
 
         if keuze == "1":
             titel, categorie, rating = vraag_nieuw_item()
-            lijst.toevoegen(titel, categorie, rating)
-            lijst.opslaan_naar_json()
-            print(f"\nItem '{titel}' is added to the list.")
+            if lijst.toevoegen(titel, categorie, rating):
+                lijst.opslaan_naar_json()
+                print(f"\nItem '{titel}' is added to the list.")
+            else:
+                print(f"\nItem '{titel} already exist. Add something else'")
 
         elif keuze == "2":
             toon_items(lijst.items, "All Items")

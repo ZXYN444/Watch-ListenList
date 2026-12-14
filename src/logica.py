@@ -24,16 +24,19 @@ class KijkLuisterLijst:
     def toevoegen(self, titel: str, categorie: str, rating: float):
         """Voegt een item toe aan de lijst."""
         if not titel.strip() or not categorie.strip():  #dit checkt of er een titel en categorie is ingevuld en dat het nein iets terug geeft :3
-            return None
+            return False
         if rating < 1 or rating > 10: # rating mag niet lager zijn dan 1 of hoger dan 10 
-            return None
-        item = { #dit is wat een item bevat, namelijk een titel, categorie en rating :/
+            return False
+        for item in self.items:
+            if item["titel"].lower().strip() == titel.lower().strip():
+                return False
+        nieuw_item = { #dit is wat een item bevat, namelijk een titel, categorie en rating :/
             "titel": titel,
             "categorie": categorie,
             "rating": rating
         }
-        self.items.append(item) #neemt het item en voegt het toe aan de lijst van items ez pz
-        return item #dit returned het toeegevoegde item...
+        self.items.append(nieuw_item) #neemt het item en voegt het toe aan de lijst van items ez pz
+        return True #dit returned het toeegevoegde item...
 
     def opzoeken(self, zoeken):
         """Zoekt items in de lijst op basis van een zoekterm."""
