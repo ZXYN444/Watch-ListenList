@@ -1,5 +1,5 @@
-from logica import KijkLuisterLijst
-from ui import (toon_items, 
+from beta.logica import KijkLuisterLijst
+from beta.ui import (toon_items, 
                 toon_items_gesorteerd_op_rating,
                 vraag_verwijder_item,
                 vraag_zoekterm,
