@@ -1,11 +1,10 @@
 # Python_Advanced_Project
-<h1>        Watch & Listen List
-</h1>
+##        Watch & Listen List
 ---
 
 A clear Python console application that lets you track, rate, and search movies, series, games, and music. The data is automatically saved in a JSON file.
 
-## Functions
+### Functions
 
 - **Add Items:** Adding items to ur list
 - **Watch List:** See ur whole list
@@ -15,11 +14,11 @@ A clear Python console application that lets you track, rate, and search movies,
 - **Average Rating:** Ur list average rating
 - **Automatic saving:** Ur list is getting saved automatically to JSON in `data/lijst.json`
 
-## Dependencies
+### Dependencies
 
 - Python 3.10+ ( no need for `pip install` only if u want to test it :3)
 
-## Use
+### Use
 
 In terminal do..
 
@@ -27,7 +26,7 @@ In terminal do..
 python src/main.py
 ```
 
-## Map Structure
+### Map Structure
 
 ```text
 kijk-luisterlijst/
